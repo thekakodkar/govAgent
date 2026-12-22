@@ -1,0 +1,1 @@
+{"name":"n8n-nodes-govagent","version":"0.1.0","description":"govAgent governance node for n8n: policy, PII, HITL, evidence","main":"index.js","n8n":{"nodes":["nodes/GovAgent/GovAgent.node.js"]},"keywords":["n8n-community-node-package","govagent","eu-ai-act"]}
