@@ -107,11 +107,11 @@ class GovernedMCPGateway:
                 raise GovernanceViolation(f"Human Judiciary denied request for {name}")
 
         if session is not None and hasattr(session, "call_tool"):
-            result = session.call_tool(name, redacted)
+            result = session.call_tool(name, arguments)
             if inspect.isawaitable(result):
                 result = await result
         elif fn is not None:
-            result = fn(**redacted) if redacted else fn()
+            result = fn(**arguments) if arguments else fn()
             if inspect.isawaitable(result):
                 result = await result
         else:

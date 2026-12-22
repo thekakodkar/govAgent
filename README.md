@@ -28,6 +28,18 @@ Ideal for:
   </a>
 </p>
 
+
+### 5-minute offline demo
+
+No Docker, API key, or Slack needed:
+
+```bash
+pip install govagent
+python examples/erp_invoice_demo.py
+```
+
+Shows allowed invoice lookup, high-risk payout gated by human approval with IBAN redacted in the approval context, and an unlisted destructive tool blocked.
+
 ### 🎞️ Video Walkthrough
 
 <p align="center">
