@@ -8,8 +8,11 @@ _DEFAULT_ENTITIES = ["PERSON", "LOCATION", "PHONE_NUMBER", "EMAIL_ADDRESS", "IBA
 _REGEXES = [
     (re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b"), "<IBAN_CODE>"),
     (re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"), "<EMAIL_ADDRESS>"),
+    (re.compile(r"\b\d+\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s+(?:St|Ave|Rd|Blvd|Street|Road|Lane)\b"), "<LOCATION>"),
     (re.compile(r"\b(?:\d[ -]*?){13,19}\b"), "<CREDIT_CARD>"),
     (re.compile(r"\b\+?\d[\d .-]{7,}\d\b"), "<PHONE_NUMBER>"),
+    # Heuristic person names in regex mode. Presidio mode is more precise.
+    (re.compile(r"\b[A-Z][a-z]+ [A-Z][a-z]+\b"), "<PERSON>"),
 ]
 
 class PrivacyGuard:
@@ -46,7 +49,7 @@ class PrivacyGuard:
         if self.analyzer is not None and self.anonymizer is not None:
             results = self.analyzer.analyze(text=text, entities=self.target_entities, language="en")
             self.last_execution_had_pii = bool(results)
-            return self.anonymizer.anonymize(text=text, analyzer_results=results).text
+            return self.anonymizer.anonymize(text=text, analyzer_results=results).text  # type: ignore[arg-type]
         out = text
         for regex, repl in _REGEXES:
             out = regex.sub(repl, out)
