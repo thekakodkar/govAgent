@@ -1,8 +1,12 @@
 """Framework adapters: LangGraph, n8n, generic callable. No hard deps."""
 from __future__ import annotations
+
 import json
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
+
 from govagent.extensions.mcp import GovernedMCPGateway
+
 
 class GovernedTool:
     """Wrap any callable so LangGraph/n8n/custom agents get govAgent rails."""

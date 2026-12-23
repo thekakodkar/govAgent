@@ -9,8 +9,13 @@ class GovAgent {
     for(let i=0;i<items.length;i++){
       const url=this.getNodeParameter('url',i), tool=this.getNodeParameter('tool',i);
       let args=this.getNodeParameter('arguments',i); if(typeof args==='string') args=JSON.parse(args||'{}');
-      const res=await this.helpers.httpRequest({method:'POST',url,body:{tool,arguments:args},json:true});
-      out.push({json:res});
+      try {
+        const res=await this.helpers.httpRequest({method:'POST',url,body:{tool,arguments:args},json:true});
+        out.push({json:res,pairedItem:{item:i}});
+      } catch (error) {
+        if (this.continueOnFail()) { out.push({json:{error:error.message},pairedItem:{item:i}}); }
+        else { throw error; }
+      }
     }
     return [out];
   }
