@@ -4,11 +4,13 @@ Run: python examples/erp_invoice_demo.py
 Shows: allowed tool, PII in arguments, high-risk payout gated by human approval,
 unlisted tool blocked, audit evidence printed.
 """
-import asyncio, json
+import asyncio
+
 from govagent.extensions.mcp import GovernedMCPGateway
 from govagent.hitl import HITLManager
 from govagent.policy import Policy
 from govagent.telemetry import TelemetryManager
+
 
 class ConsoleApprover:
     async def notify(self, request):
@@ -48,7 +50,7 @@ async def main():
     print("\n3. Unlisted destructive tool should block")
     try:
         print(await gateway.call_tool("delete_ledger", {"entry_id": "GL-1"}, fn=delete_ledger))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"BLOCKED: {type(e).__name__}: {e}")
     print("\nEvidence: check telemetry/audit output above. EU AI Act mapping: Art 9 risk, Art 12 record keeping, Art 14 human oversight.")
 

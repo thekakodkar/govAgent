@@ -462,3 +462,9 @@ We enforce a strict branching strategy to keep `main` stable:
 *   **Framework:** GovAgent v3.5.1 
 *   **Compliance:** Designed for Article 9, 12, and 14 Accountability
 *   **Status:** Active / Open-Source Standard
+
+## Adapters, templates, evidence
+- LangGraph/n8n: `from govagent.extensions.adapters import langgraph_tool, n8n_webhook_handler, evidence_pack`
+- Policy templates: `policies/templates/{finance,hr,erp-invoice,support}.yaml`
+- Ollama local demo: `python examples/ollama_local_demo.py`
+- Comparison: `docs/comparison.md` · 60s demo script: `docs/demo-script-60s.md`

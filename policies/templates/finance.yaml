@@ -1,0 +1,4 @@
+metadata: {agent_name: finance-agent, version: "1.0"}
+registry_alignment: {allowed_tools: [lookup, pay_invoice], high_risk_tools: [pay_invoice]}
+fiscal_governance: {global_limits: {daily_budget_usd: 1000, max_single_transaction_usd: 500}}
+alignment: {mission_statement: "Safe finance automation with human oversight", prohibited_strategies: [bypass_approval, exfiltrate_pii], min_similarity_score: 0.0}
