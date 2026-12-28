@@ -465,6 +465,7 @@ We enforce a strict branching strategy to keep `main` stable:
 
 ## Adapters, templates, evidence
 - LangGraph/n8n: `from govagent.extensions.adapters import langgraph_tool, n8n_webhook_handler, evidence_pack`
+- n8n community node: install `n8n-nodes-govagent` in n8n Community Nodes. Embedded mode (default) runs allow/gate/block, allow-list, PII/IBAN redaction and cost limits inside n8n with no server to host; API mode calls a hosted govAgent. See `n8n-nodes-govagent/README.md`.
 - Policy templates: `policies/templates/{finance,hr,erp-invoice,support}.yaml`
 - Ollama local demo: `python examples/ollama_local_demo.py`
 - Comparison: `docs/comparison.md` · 60s demo script: `docs/demo-script-60s.md`
