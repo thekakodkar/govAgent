@@ -1,7 +1,8 @@
 # n8n-nodes-govagent
 
-Govern AI agent tool calls in n8n: **allow what is safe, gate what is risky,
-block what is not authorized.**
+Govern AI agent tool calls in n8n.
+
+**Allow Safe. Gate Risky. Block Unauthorized.**
 
 ## Install
 
