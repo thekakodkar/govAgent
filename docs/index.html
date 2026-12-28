@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
     <title>govAgent v3.5.1 | Library Documentation &amp; Architecture Guide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,7 +207,7 @@
         }
 
 
-        .brand-logo { width: 36px; height: 36px; flex: 0 0 auto; display: block; }
+        .brand-logo { width: 36px; height: 36px; flex: 0 0 auto; display: block; background: #ffffff; border-radius: 8px; padding: 2px; box-sizing: border-box; object-fit: contain; }
         .mobile-brand .brand-logo { width: 32px; height: 32px; }
         body.sidebar-collapsed .brand-logo { margin: 0 auto; }
 
@@ -436,6 +436,20 @@
             letter-spacing: 0.08em;
             color: var(--accent);
             margin-bottom: 0.65rem;
+        }
+
+
+        .hero-logo {
+            display: block;
+            width: min(560px, 100%);
+            height: auto;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            box-sizing: border-box;
+            margin: 0.35rem 0 1.35rem;
+            box-shadow: var(--shadow-xs);
         }
 
         header.hero h1 {
@@ -1019,7 +1033,7 @@
 <!-- Mobile Top Navigation Header -->
 <div class="mobile-topbar">
     <div class="mobile-brand">
-        <img class="brand-logo" src="logo.svg" alt="govAgent logo" width="36" height="36">
+        <img class="brand-logo" src="logo-mark.svg" alt="govAgent logo" width="36" height="36">
         <span class="brand">govAgent</span>
         <span class="badge-version">v3.5.1</span>
     </div>
@@ -1039,7 +1053,7 @@
     <div>
         <div class="brand-box">
             <div class="brand-top">
-                <img class="brand-logo" src="logo.svg" alt="govAgent logo" width="36" height="36">
+                <img class="brand-logo" src="logo-mark.svg" alt="govAgent logo" width="36" height="36">
                 <div class="brand-title-wrap">
                     <span class="brand">govAgent</span>
                     <span class="badge-version">v3.5.1</span>
@@ -1097,6 +1111,7 @@
     <div class="content-container">
         <header class="hero">
             <span class="hero-eyebrow">Enterprise AI Governance SDK</span>
+            <img class="hero-logo" src="logo.svg" alt="govAgent - Agentic Governance Framework" width="1200" height="460">
             <h1>govAgent v3.5.1 - Library Documentation</h1>
             <p>govAgent is a Python library that wraps an LLM call in declarative policy enforcement, privacy redaction, tool-schema validation, a fiscal circuit breaker, and cryptographic execution snapshots. This guide documents the public package <code class="inline">govagent</code> as verified against current <code class="inline">main</code> (library version <code class="inline">3.5.1</code>). The 3.5.0 tag added the MCP gateway, packaged control mapping, optional cloud clients, and <code class="inline">aexecute</code>; 3.5.1 is a security patch (fail-closed amounts, Slack approver allow-list, sandbox origin lock and rate limit).</p>
             <div class="hero-actions">
