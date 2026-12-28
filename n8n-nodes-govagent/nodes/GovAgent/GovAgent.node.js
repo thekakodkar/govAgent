@@ -30,10 +30,11 @@ class GovAgent {
         {
           displayName: 'Policy (JSON or YAML)',
           name: 'policy',
-          type: 'json',
+          type: 'string',
+          typeOptions: { rows: 12 },
           default: DEFAULT_POLICY_JSON,
           displayOptions: { show: { mode: ['embedded'] } },
-          description: 'allowedTools, highRiskTools, blockedTools, maxAmount (gate above), hardMaxAmount (block above), redactPii. YAML subset also accepted.',
+          description: 'Paste simple YAML (allow / gate / block) or JSON (allowedTools / highRiskTools / blockedTools). Optional: maxAmount gates above, hardMaxAmount blocks above, redactPii.',
         },
         {
           displayName: 'govAgent URL',

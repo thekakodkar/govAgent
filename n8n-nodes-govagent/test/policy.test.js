@@ -59,3 +59,13 @@ test('node loads with embedded default and API option', () => {
   assert.equal(mode.default, 'embedded');
   assert.deepEqual(mode.options.map((o) => o.value), ['embedded', 'api']);
 });
+
+test('simple allow/gate/block YAML works as documented', () => {
+  const yaml = ['allow:', '  - lookup_invoice', 'gate:', '  - pay_invoice', 'block:', '  - delete_ledger'].join('\n');
+  assert.equal(evaluate('lookup_invoice', { id: 'INV-1' }, yaml).decision, 'allow');
+  const gated = evaluate('pay_invoice', { amount: 50, iban: 'FI21 1234 5600 0007 85' }, yaml);
+  assert.equal(gated.decision, 'gate');
+  assert.equal(gated.requiresApproval, true);
+  assert.ok(!JSON.stringify(gated.arguments).includes('1234'));
+  assert.equal(evaluate('delete_ledger', {}, yaml).decision, 'block');
+});

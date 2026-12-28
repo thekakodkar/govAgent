@@ -1764,7 +1764,36 @@ print(dossier.framework_version, dossier.dossier_sha256)</pre>
         <section id="adapters">
             <h2>Adapters &amp; Evidence</h2>
             <p>LangGraph and n8n adapters, policy templates for finance/HR/ERP invoice/support, Ollama local demo, and EU AI Act evidence pack.</p>
-            <p><strong>n8n community node:</strong> install <code>n8n-nodes-govagent</code> in n8n Community Nodes. Embedded mode (default) runs allow/gate/block, allow-list, PII/IBAN redaction and cost limits inside n8n, with no server to host. API mode calls a hosted govAgent for central policy and evidence.</p>
+
+            <h3>govAgent on n8n: Embedded JS Policy (No Server)</h3>
+            <p>The <a href="https://www.npmjs.com/package/n8n-nodes-govagent" target="_blank" rel="noopener noreferrer">n8n community node</a> governs AI agent tool calls inside your workflow: <strong>allow what is safe, gate what is risky, block what is not authorized.</strong></p>
+            <p><strong>Install:</strong> in n8n go to <strong>Settings &rarr; Community Nodes &rarr; Install</strong>, enter <code class="inline">n8n-nodes-govagent</code>, then add the <strong>govAgent</strong> node before the tool/API step you want to govern.</p>
+            <p><strong>Embedded Policy (No Server)</strong> is the default mode. The policy runs in JavaScript inside the n8n node itself, so you do not need to host govAgent, run a server, or create an account.</p>
+
+            <p><strong>1. Paste a simple YAML policy</strong> into the node's <strong>Policy (JSON or YAML)</strong> field:</p>
+            <pre>allow:
+  - lookup_invoice
+gate:
+  - pay_invoice
+block:
+  - delete_ledger</pre>
+            <p><code class="inline">allow</code> tools run normally, <code class="inline">gate</code> tools need human approval first, <code class="inline">block</code> tools never run, and tools that are not listed at all are blocked. JSON with <code class="inline">allowedTools</code> / <code class="inline">highRiskTools</code> / <code class="inline">blockedTools</code> is also accepted, with optional <code class="inline">maxAmount</code> (gate above), <code class="inline">hardMaxAmount</code> (block above) and PII/IBAN redaction.</p>
+
+            <p><strong>2. Set the tool and arguments.</strong> Example: Tool <code class="inline">pay_invoice</code>, Arguments JSON:</p>
+            <pre>{"amount": 50, "iban": "FI21 1234 5600 0007 85"}</pre>
+
+            <p><strong>3. Check the decision.</strong> Expected output (key fields):</p>
+            <pre class="output-block">{
+  "decision": "gate",
+  "allowed": false,
+  "requiresApproval": true,
+  "blocked": false,
+  "tool": "pay_invoice",
+  "arguments": {"amount": 50, "iban": "[REDACTED]"}
+}</pre>
+            <p>The payout is gated for human approval and the IBAN is redacted. With the same YAML, <code class="inline">lookup_invoice</code> returns <code class="inline">allow</code> and <code class="inline">delete_ledger</code> returns <code class="inline">block</code>. Route on <code class="inline">decision</code> with an IF/Switch node: allow &rarr; run the tool, gate &rarr; human approval, block &rarr; stop/alert.</p>
+
+            <p><strong>Embedded vs API mode:</strong> embedded is the fastest way to start, with policy inside n8n and no server. <strong>API mode</strong> (<em>govAgent API / Webhook</em>) is optional, for teams hosting govAgent centrally for shared policy, audit evidence and approval workflows across systems.</p>
         </section>
 
         <footer>

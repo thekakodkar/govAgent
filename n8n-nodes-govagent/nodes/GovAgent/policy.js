@@ -99,9 +99,9 @@ function asList(v) {
 
 function normalizePolicy(p) {
   const out = { ...DEFAULT_POLICY, ...p };
-  out.allowedTools = asList(p.allowedTools ?? p.allowList ?? p.allowed_tools) ?? DEFAULT_POLICY.allowedTools;
-  out.highRiskTools = asList(p.highRiskTools ?? p.high_risk_tools) ?? DEFAULT_POLICY.highRiskTools;
-  out.blockedTools = asList(p.blockedTools ?? p.blocked_tools) ?? DEFAULT_POLICY.blockedTools;
+  out.allowedTools = asList(p.allowedTools ?? p.allow ?? p.allowList ?? p.allowed_tools) ?? DEFAULT_POLICY.allowedTools;
+  out.highRiskTools = asList(p.highRiskTools ?? p.gate ?? p.high_risk_tools) ?? DEFAULT_POLICY.highRiskTools;
+  out.blockedTools = asList(p.blockedTools ?? p.block ?? p.blocked_tools) ?? DEFAULT_POLICY.blockedTools;
   out.maxAmount = p.maxAmount ?? p.max_amount ?? DEFAULT_POLICY.maxAmount;
   out.hardMaxAmount = p.hardMaxAmount ?? p.hard_max_amount ?? null;
   out.redactPii = p.redactPii ?? p.redact_pii ?? true;
