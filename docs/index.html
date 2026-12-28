@@ -441,7 +441,7 @@
 
         .hero-logo {
             display: block;
-            width: min(560px, 100%);
+            width: min(340px, 100%);
             height: auto;
             background: #ffffff;
             border: 1px solid var(--border);
@@ -450,6 +450,38 @@
             box-sizing: border-box;
             margin: 0.35rem 0 1.35rem;
             box-shadow: var(--shadow-xs);
+        }
+
+
+        .hero-logo-wrap { position: relative; margin: 0.35rem 0 0.25rem; }
+        .hero-logo-wrap .hero-logo { margin: 0; }
+        .tagline-chips {
+            display: flex; flex-wrap: wrap; gap: 0.55rem;
+            position: relative; z-index: 2;
+            margin: -1.15rem 0 1.35rem 1rem;
+        }
+        .tagline-chip {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.55rem 0.95rem; border-radius: 999px;
+            font-size: 0.92rem; font-weight: 800; letter-spacing: 0.01em;
+            color: #ffffff; text-decoration: none;
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .tagline-chip:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22); }
+        .tagline-chip .chip-dot {
+            width: 1.35rem; height: 1.35rem; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.22); font-size: 0.8rem; line-height: 1;
+        }
+        .tagline-chip.allow { background: #047857; }
+        .tagline-chip.gate { background: #b45309; }
+        .tagline-chip.block { background: #b91c1c; }
+        @media (max-width: 600px) {
+            .hero-logo { width: min(260px, 100%); }
+            .tagline-chips { margin-left: 0.35rem; gap: 0.4rem; }
+            .tagline-chip { font-size: 0.82rem; padding: 0.45rem 0.7rem; }
         }
 
         header.hero h1 {
@@ -1111,7 +1143,14 @@
     <div class="content-container">
         <header class="hero">
             <span class="hero-eyebrow">Enterprise AI Governance SDK</span>
-            <img class="hero-logo" src="logo.svg" alt="govAgent - Agentic Governance Framework" width="1200" height="460">
+            <div class="hero-logo-wrap">
+                <img class="hero-logo" src="logo.svg" alt="govAgent - Agentic Governance Framework" width="1200" height="460">
+            </div>
+            <div class="tagline-chips" aria-label="Allow Safe. Gate Risky. Block Unauthorized.">
+                <a class="tagline-chip allow" href="#adapters"><span class="chip-dot" aria-hidden="true">&#10003;</span>Allow Safe</a>
+                <a class="tagline-chip gate" href="#adapters"><span class="chip-dot" aria-hidden="true">!</span>Gate Risky</a>
+                <a class="tagline-chip block" href="#adapters"><span class="chip-dot" aria-hidden="true">&#10005;</span>Block Unauthorized</a>
+            </div>
             <h1>govAgent v3.5.1 - Library Documentation</h1>
             <p>govAgent is a Python library that wraps an LLM call in declarative policy enforcement, privacy redaction, tool-schema validation, a fiscal circuit breaker, and cryptographic execution snapshots. This guide documents the public package <code class="inline">govagent</code> as verified against current <code class="inline">main</code> (library version <code class="inline">3.5.1</code>). The 3.5.0 tag added the MCP gateway, packaged control mapping, optional cloud clients, and <code class="inline">aexecute</code>; 3.5.1 is a security patch (fail-closed amounts, Slack approver allow-list, sandbox origin lock and rate limit).</p>
             <div class="hero-actions">
@@ -1764,7 +1803,36 @@ print(dossier.framework_version, dossier.dossier_sha256)</pre>
         <section id="adapters">
             <h2>Adapters &amp; Evidence</h2>
             <p>LangGraph and n8n adapters, policy templates for finance/HR/ERP invoice/support, Ollama local demo, and EU AI Act evidence pack.</p>
-            <p><strong>n8n community node:</strong> install <code>n8n-nodes-govagent</code> in n8n Community Nodes. Embedded mode (default) runs allow/gate/block, allow-list, PII/IBAN redaction and cost limits inside n8n, with no server to host. API mode calls a hosted govAgent for central policy and evidence.</p>
+
+            <h3>govAgent on n8n: Embedded JS Policy (No Server)</h3>
+            <p>The <a href="https://www.npmjs.com/package/n8n-nodes-govagent" target="_blank" rel="noopener noreferrer">n8n community node</a> governs AI agent tool calls inside your workflow: <strong>Allow Safe. Gate Risky. Block Unauthorized.</strong></p>
+            <p><strong>Install:</strong> in n8n go to <strong>Settings &rarr; Community Nodes &rarr; Install</strong>, enter <code class="inline">n8n-nodes-govagent</code>, then add the <strong>govAgent</strong> node before the tool/API step you want to govern.</p>
+            <p><strong>Embedded Policy (No Server)</strong> is the default mode. The policy runs in JavaScript inside the n8n node itself, so you do not need to host govAgent, run a server, or create an account.</p>
+
+            <p><strong>1. Paste a simple YAML policy</strong> into the node's <strong>Policy (JSON or YAML)</strong> field:</p>
+            <pre>allow:
+  - lookup_invoice
+gate:
+  - pay_invoice
+block:
+  - delete_ledger</pre>
+            <p><code class="inline">allow</code> tools run normally, <code class="inline">gate</code> tools need human approval first, <code class="inline">block</code> tools never run, and tools that are not listed at all are blocked. JSON with <code class="inline">allowedTools</code> / <code class="inline">highRiskTools</code> / <code class="inline">blockedTools</code> is also accepted, with optional <code class="inline">maxAmount</code> (gate above), <code class="inline">hardMaxAmount</code> (block above) and PII/IBAN redaction.</p>
+
+            <p><strong>2. Set the tool and arguments.</strong> Example: Tool <code class="inline">pay_invoice</code>, Arguments JSON:</p>
+            <pre>{"amount": 50, "iban": "FI21 1234 5600 0007 85"}</pre>
+
+            <p><strong>3. Check the decision.</strong> Expected output (key fields):</p>
+            <pre class="output-block">{
+  "decision": "gate",
+  "allowed": false,
+  "requiresApproval": true,
+  "blocked": false,
+  "tool": "pay_invoice",
+  "arguments": {"amount": 50, "iban": "[REDACTED]"}
+}</pre>
+            <p>The payout is gated for human approval and the IBAN is redacted. With the same YAML, <code class="inline">lookup_invoice</code> returns <code class="inline">allow</code> and <code class="inline">delete_ledger</code> returns <code class="inline">block</code>. Route on <code class="inline">decision</code> with an IF/Switch node: allow &rarr; run the tool, gate &rarr; human approval, block &rarr; stop/alert.</p>
+
+            <p><strong>Embedded vs API mode:</strong> embedded is the fastest way to start, with policy inside n8n and no server. <strong>API mode</strong> (<em>govAgent API / Webhook</em>) is optional, for teams hosting govAgent centrally for shared policy, audit evidence and approval workflows across systems.</p>
         </section>
 
         <footer>
