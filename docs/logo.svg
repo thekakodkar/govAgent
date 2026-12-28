@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="govAgent logo">
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="#0f172a"/>
+  <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="9.25" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M24 9.5 35 13v9.2c0 7.1-4.5 12.4-11 15.3C17.5 34.6 13 29.3 13 22.2V13Z" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="m18.2 23.4 4 4 7.8-8.2" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
